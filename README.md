@@ -12,11 +12,11 @@
 1. **AI判讀為** 非三聯式發票 -> 其他各類收據
 2. **AI判讀賣方**, 如抓到關鍵字"Uber" -> Seller 優步台灣支付股份有限公司, SellerBizIDNo 60543806
 3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
-4. **AI判讀** 交易日 -> TransactionDate 2025/01/21
-5. **AI判讀** 交易總額 ->TransactionAmount 332.00
-6. 自動計算 交通費 -> TrafficFee = TransactionAmount/1.05 = 316.19 = 316.00
-7. 自動帶入 會計項目 -> AccountingItem = 交通費
-8. 自動帶入 會計項目摘要 -> AccountingItemDescription = 計程車車資
+4. 自動帶入 會計項目 -> AccountingItem = 交通費
+5. 自動帶入 會計項目摘要 -> AccountingItemDescription = 計程車車資
+6. **AI判讀** 交易日 -> TransactionDate 2025/01/21
+7. **AI判讀** 交易總額 ->TransactionAmount 332.00
+8. 自動計算 交通費 -> TrafficFee = TransactionAmount/1.05 = 316.19 = 316.00
 9. 自動計算 進項稅額 -> InputTax = 16.00
 10. 自動帶入 進項稅額摘要 -> InputTaxDescription = 營業稅
 
