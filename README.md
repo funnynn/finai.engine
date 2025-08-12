@@ -9,15 +9,16 @@
 
 
 # AI判讀收據等非電子發票
-1. AI判讀非三聯式發票 -> 其他各類收據
+1. AI判讀為 非三聯式發票 -> 其他各類收據
 2. AI判讀賣方, 如抓到關鍵字"Uber" -> Seller 優步台灣支付股份有限公司, SellerBizIDNo 60543806
 3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 計程車
-6. AI判讀 交易日 -> TransactionDate 2025/01/21
-7. AI判讀 交易總額 ->TransactionAmount 332.00
-8. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
-9. 自動計算 交易稅 -> TransactionTax = 16.00
+6. 自動帶入 摘要 -> Description = 車資
+7. AI判讀 交易日 -> TransactionDate 2025/01/21
+8. AI判讀 交易總額 ->TransactionAmount 332.00
+9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
+10. 自動計算 交易稅 -> TransactionTax = 16.00
 
 
 # AI判讀收據等非電子發票 
@@ -26,19 +27,22 @@
 3. AI判讀買方, BuyerBizIDNo 82801155 -> Buyer 廣達多媒體有限公司, BizIDNo 82801155
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 證件申請
-6. AI判讀 交易日 -> TransactionDate 2024/10/25
-7. AI判讀 交易總額 ->TransactionAmount 1800
-8. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 1714.28 = 1714.00
-9. 自動計算 交易稅 -> TransactionTax = 86.00
+6. 自動帶入 摘要 -> Description = 證件申請費
+7. AI判讀 交易日 -> TransactionDate 2024/10/25
+8. AI判讀 交易總額 ->TransactionAmount 1800
+9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 1714.28 = 1714.00
+10. 自動計算 交易稅 -> TransactionTax = 86.00
 
 
 # AI判讀收據等非電子發票 
 1. AI判讀為 非三聯式發票 -> 其他各類收據
 2. AI判讀賣方, 如抓到關鍵字"UNI AIR" -> Seller 立榮航空股份有限公司, SellerBizIDNo 22958771
 3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
-4. AI判讀 交易日 -> TransactionDate 2025/01/21
-5. AI判讀 交易總額 ->TransactionAmount 332.00
-6. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
-7. 自動計算 交易稅 -> TransactionTax = 16.00
-8. 自動帶入 消費類別 -> Classification = 交通費
-9. 自動帶入 消費次類別 -> Category = 飛機 
+4. 自動帶入 消費類別 -> Classification = 交通費
+5. 自動帶入 消費次類別 -> Category = 飛機
+6. 自動帶入 摘要 -> Description = 機票費
+7. AI判讀 交易日 -> TransactionDate 2025/01/21
+8. AI判讀 交易總額 ->TransactionAmount 332.00
+9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
+10. 自動計算 交易稅 -> TransactionTax = 16.00
+
