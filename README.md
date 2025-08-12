@@ -41,7 +41,7 @@
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 飛機
 6. 自動帶入 摘要 -> Description = 機票費
-7. AI判讀 交易日(開票日期) -> TransactionDate 2025/01/21
+7. AI判讀 交易日(**開票日期**) -> TransactionDate 2025/01/21
 8. AI判讀 交易總額 ->TransactionAmount 332.00
 9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
 10. 自動計算 交易稅 -> TransactionTax = 16.00
