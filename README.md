@@ -20,26 +20,21 @@
 9. 自動帶入 ItemName(項目名稱) = 進項稅額
 7. 自動帶入 Description(摘要) = 營業稅
 8. 自動帶入 DebitAmount(借方金額) = TransactionAmount-DebitAmount = 16.00
-10.
-11.
-12. 自動計算 項目名稱費用 -> ItemNameFee = 
-13. 自動計算 進項稅額 -> 
-14. 自動帶入 進項稅額摘要 -> InputTaxDescription = 營業稅
-
 
 # AI判讀收據等非電子發票 
 1. **AI判讀**為 三聯式發票 
 2. **AI判讀**賣方, SellerBizIDNo 60543806 -> Seller 信安旅行社股份有限公司
-3. AI判讀買方, BuyerBizIDNo 82801155 -> Buyer 廣達多媒體有限公司, BizIDNo 82801155
-4. *買方判斷與系統登入者不同(無法正確完成傳票), 暫停作業
-5. 自動帶入 會計項目 -> AccountingItem = 交通費
-6. 自動帶入 會計項目摘要 -> AccountingItemDescription = 機票
-7. **AI判讀** 交易日 -> TransactionDate 2024/10/25
-8. **AI判讀** 交易總額 ->TransactionAmount 1800
-9. 自動計算 交通費 -> TrafficFee = TransactionAmount/1.05 = 1714.28 = 1714.00
-10. 自動計算 進項稅額 -> InputTax = 86.00
-11. 自動帶入 進項稅額摘要 -> InputTaxDescription = 營業稅
-     
+3. **AI判讀**買方, BuyerBizIDNo 82801155 -> Buyer 廣達多媒體有限公司
+4. **AI判讀** TransactionDate(交易日) 2024/10/25
+5. **AI判讀** TransactionAmount(交易總額) 1800
+6. 自動帶入 ItemName(項目名稱) = 交通費
+7. 自動帶入 Description(摘要) = 飛機票費用
+8. 自動帶入 DebitAmount(借方金額) = TransactionAmount/1.05 = 1714.28 = 1714.00
+9. 自動帶入 ItemName(項目名稱) = 進項稅額
+10. 自動帶入 Description(摘要) = 營業稅
+11. 自動帶入 DebitAmount(借方金額) = TransactionAmount-DebitAmount = 86.00
+*買方判斷與系統登入者不同(無法正確完成傳票), 暫停作業  
+
 
 # AI判讀收據等非電子發票 
 1. **AI判讀**為 非三聯式發票 -> 其他各類收據
