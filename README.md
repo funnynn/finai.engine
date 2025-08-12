@@ -1,10 +1,44 @@
 # finai.engine
 
-# 判斷 
-使用者登入->匯入發票->判斷發票是使用者的買方發票或賣方發票->查表
+# 發票類型 
+1. 各類收據: 使用者登入->匯入收據->判斷屬於哪一種收據(三聯式發票OR其他各類收據)->判斷賣方->查表判斷->買方->查表
+2. 電子發票類" API 24Hr串接
+
+# 資料庫
+1. 將常見的買賣方放進資料庫
+
 
 # AI判讀收據等非電子發票
-1. AI判讀賣方, 將常見的賣方收據放進資料庫中, 如抓到關鍵字"Uber" -> Seller 優步台灣支付股份有限公司, BizIDNo 60543806
-2. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BizIDNo 24948048
-3. AI判讀 交易日 -> TransactionDate 2025/01/21
-4. 
+1. AI判讀非三聯式發票 -> 其他各類收據
+2. AI判讀賣方, 如抓到關鍵字"Uber" -> Seller 優步台灣支付股份有限公司, SellerBizIDNo 60543806
+3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
+4. 自動帶入 消費類別 -> Classification = 交通費
+5. 自動帶入 消費次類別 -> Category = 計程車
+6. AI判讀 交易日 -> TransactionDate 2025/01/21
+7. AI判讀 交易總額 ->TransactionAmount 332.00
+8. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
+9. 自動計算 交易稅 -> TransactionTax = 16.00
+
+
+# AI判讀收據等非電子發票 
+1. AI判讀為 三聯式發票 
+2. AI判讀賣方, SellerBizIDNo 60543806 -> Seller 信安旅行社股份有限公司
+3. AI判讀買方, BuyerBizIDNo 82801155 -> Buyer 廣達多媒體有限公司, BizIDNo 82801155
+4. 自動帶入 消費類別 -> Classification = 交通費
+5. 自動帶入 消費次類別 -> Category = 證件申請
+6. AI判讀 交易日 -> TransactionDate 2024/10/25
+7. AI判讀 交易總額 ->TransactionAmount 1800
+8. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 1714.28 = 1714.00
+9. 自動計算 交易稅 -> TransactionTax = 86.00
+
+
+# AI判讀收據等非電子發票 
+1. AI判讀為 非三聯式發票 -> 其他各類收據
+2. AI判讀賣方, 如抓到關鍵字"UNI AIR" -> Seller 立榮航空股份有限公司, SellerBizIDNo 22958771
+3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
+4. AI判讀 交易日 -> TransactionDate 2025/01/21
+5. AI判讀 交易總額 ->TransactionAmount 332.00
+6. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
+7. 自動計算 交易稅 -> TransactionTax = 16.00
+8. 自動帶入 消費類別 -> Classification = 交通費
+9. 自動帶入 消費次類別 -> Category = 飛機 
