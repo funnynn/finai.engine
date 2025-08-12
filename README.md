@@ -14,11 +14,12 @@
 3. 自動帶入買方(系統登入者) ->Buyer 和新管理顧問有限公司, BuyerBizIDNo 24948048
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 計程車
-6. 自動帶入 摘要 -> Description = 車資
 7. AI判讀 交易日 -> TransactionDate 2025/01/21
 8. AI判讀 交易總額 ->TransactionAmount 332.00
-9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 316.19 = 316.00
-10. 自動計算 交易稅 -> TransactionTax = 16.00
+9. 自動計算 交通費 -> TrafficFee = TransactionAmount/1.05 = 316.19 = 316.00
+10. 自動帶入 交通費摘要 -> TrafficFeeDescriptions = 車資
+11. 自動計算 進項稅額 -> InputTax = 16.00
+12. 自動帶入 進項稅額摘要 -> InputTaxDescriptions = 車資
 
 
 # AI判讀收據等非電子發票 
@@ -54,7 +55,7 @@
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 火車
 6. 自動帶入 摘要 -> Description = 車資
-7. AI判讀 交易日(**開票日期**) -> TransactionDate 2024/08/25
+7. AI判讀 交易日(**搭乘日期**) -> TransactionDate 2024/07/12
 8. AI判讀 交易總額 ->TransactionAmount 716.00
 9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 681.9 = 682.00
 10. 自動計算 交易稅 -> TransactionTax = 34.00
@@ -67,7 +68,7 @@
 4. 自動帶入 消費類別 -> Classification = 交通費
 5. 自動帶入 消費次類別 -> Category = 高鐵
 6. 自動帶入 摘要 -> Description = 車資
-7. AI判讀 交易日(**開票日期**) -> TransactionDate 2024/07/13
+7. AI判讀 交易日(**發行日期**) -> TransactionDate 2024/07/13
 8. AI判讀 交易總額 ->TransactionAmount 1490.00
 9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 1419.04 = 1419.00
 10. 自動計算 交易稅 -> TransactionTax = 71.00
