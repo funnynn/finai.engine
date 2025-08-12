@@ -19,7 +19,7 @@
 9. 自動計算 交通費 -> TrafficFee = TransactionAmount/1.05 = 316.19 = 316.00
 10. 自動帶入 交通費摘要 -> TrafficFeeDescriptions = 車資
 11. 自動計算 進項稅額 -> InputTax = 16.00
-12. 自動帶入 進項稅額摘要 -> InputTaxDescriptions = 車資
+12. 自動帶入 進項稅額摘要 -> InputTaxDescriptions = 營業稅
 
 
 # AI判讀收據等非電子發票 
@@ -31,7 +31,7 @@
 6. 自動帶入 摘要 -> Description = 證件申請費
 7. AI判讀 交易日 -> TransactionDate 2024/10/25
 8. AI判讀 交易總額 ->TransactionAmount 1800
-9. 自動計算 銷貨總額 -> SalesAmount = TransactionAmount/1.05 = 1714.28 = 1714.00
+9. 自動計算 交通費 -> TrafficFee =  = TransactionAmount/1.05 = 1714.28 = 1714.00
 10. 自動計算 交易稅 -> TransactionTax = 86.00
 
 
