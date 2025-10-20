@@ -12,6 +12,15 @@ on:
 
   # Allow manual trigger 
   workflow_dispatch:
+
+env:
+  IMAGE_NAME: finai-engine
+  ACR_NAME: stktrade
+  RESOURCE_GROUP: FINAI
+  CONTAINERAPP_NAME: finai-engine
+  KEYVAULT_NAME: finai-keyvault
+  KEY_NAME: GCP-DOC-AI-KEY
+  KEY_FILE: doc-ai-key.json
       
 jobs:
   build-and-deploy:
@@ -26,20 +35,47 @@ jobs:
         with:
           creds: ${{ secrets.FINAIENGINE_AZURE_CREDENTIALS }}
 
+      - name: Fetch GCP Document AI key from Key Vault
+        run: |
+          echo "Fetching cert from Key Vault..."
+          SECRET=$(az keyvault secret show \
+            --vault-name "${{ env.KEYVAULT_NAME }}" \
+            --name "${{ env.KEY_NAME }}" \
+            --query value -o tsv)
+            
+          mkdir -p keys
+          echo "$SECRET" > keys/${{ env.KEY_FILE }}
+
       - name: Build and push container image to registry
         uses: azure/container-apps-deploy-action@v2
         with:
           appSourcePath: ${{ github.workspace }}
-          _dockerfilePathKey_: _dockerfilePath_
-          _targetLabelKey_: _targetLabel_
-          registryUrl: stktrade.azurecr.io
+          dockerfilePath: ./Dockerfile
+          registryUrl: ${{ env.ACR_NAME }}.azurecr.io
           registryUsername: ${{ secrets.FINAIENGINE_REGISTRY_USERNAME }}
           registryPassword: ${{ secrets.FINAIENGINE_REGISTRY_PASSWORD }}
-          containerAppName: finai-engine
-          resourceGroup: FINAI
-          imageToBuild: stktrade.azurecr.io/finai-engine:${{ github.sha }}
-          
-            
+          containerAppName: ${{ env.CONTAINERAPP_NAME }}
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
+          imageToBuild: ${{ env.ACR_NAME }}.azurecr.io/${{ env.CONTAINERAPP_NAME }}:${{ github.sha }}
+          imageToDeploy: ${{ env.ACR_NAME }}.azurecr.io/${{ env.CONTAINERAPP_NAME }}:${{ github.sha }}
+          targetPort: 8080
 
-     
-
+      - name: Force update environment variables
+        run: |
+          az containerapp update \
+            --name ${{ env.CONTAINERAPP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --container-name ${{ env.CONTAINERAPP_NAME }} \
+            --set-env-vars \
+              PROJECT_ID=${{ secrets.PROJECT_ID }} \
+              LOCATION=us \
+              GOOGLE_APPLICATION_CREDENTIALS=/app/keys/doc-ai-key.json \
+              OCR_PROCESSOR_ID=${{ secrets.OCR_PROCESSOR_ID }} \
+              STRUCTURED_PROCESSOR_ID=${{ secrets.STRUCTURED_PROCESSOR_ID }} \
+              STRUCTURED_PROCESSOR_VERSION_ID=${{ secrets.STRUCTURED_PROCESSOR_VERSION_ID }} \
+              INVOICE_PROCESSOR_ID=${{ secrets.INVOICE_PROCESSOR_ID }} \
+              LOG_LEVEL=DEBUG \
+              MAX_FILE_SIZE_MB=50 \
+              CONFIDENCE_THRESHOLD=0.6 \
+              DEFAULT_OUTPUT_DIR=data/output \
+              DEFAULT_REPORT_FORMAT=excel
