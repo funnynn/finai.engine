@@ -29,10 +29,15 @@ class DocumentAIConfig:
     """Document AI 總體配置"""
     project_id: str = os.getenv("PROJECT_ID", "civil-honor-439514-b4")
     location: str = os.getenv("LOCATION", "us")
-    # 改這裡 👉 原本是 "doc-ai-key.json"
+    default_key_path = (
+        "./keys/doc-ai-key.json"  # 雲端容器與本機共用
+        if os.path.exists("./keys/doc-ai-key.json")
+        else r"C:\project\finance_ai\doc-ai-key.json"  # 備援：本機舊路徑
+    )
+
     credentials_path: str = os.getenv(
         "GOOGLE_APPLICATION_CREDENTIALS",
-        r"C:\project\finance_ai\doc-ai-key.json"
+        default_key_path
     )
     
     # 各種處理器配置

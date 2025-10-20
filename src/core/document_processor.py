@@ -10,7 +10,19 @@ from google.cloud import documentai
 from src.processors.document_processor import DocumentProcessor as BaseDocumentProcessor
 from src.extractors.common_extractor import CommonExtractor
 
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = r"C:\project\finance_ai\doc-ai-key.json"
+key_candidates = [
+    os.getenv("GOOGLE_APPLICATION_CREDENTIALS"),
+    os.path.join(os.getcwd(), "keys", "doc-ai-key.json"),
+    r"C:\project\finance_ai\doc-ai-key.json"
+]
+
+for path in key_candidates:
+    if path and os.path.exists(path):
+        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = path
+        logging.info(f"✅ 使用金鑰檔案：{path}")
+        break
+else:
+    logging.warning("⚠️ 找不到有效的 GCP 金鑰檔案，請確認 keys/doc-ai-key.json 是否存在。")
 
 class DocumentProcessor(BaseDocumentProcessor):
     """擴展的文件處理器，包含分群邏輯"""
