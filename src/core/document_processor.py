@@ -1,3 +1,5 @@
+# src\core\document_processor.py
+
 """
 整合版的文件處理器，結合了原有的分群邏輯
 """

@@ -6,3 +6,7 @@ openpyxl>=3.0.0
 python-dateutil>=2.8.0
 python-docx>=0.8.11
 docx2pdf>=0.1.8
+fastapi
+psycopg2-binary
+psycopg2
+dotenv

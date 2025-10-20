@@ -23,7 +23,7 @@ class PDFVoucherGenerator(SmartVoucherGenerator):
         try:
             from docx2pdf import convert
             convert(docx_path, output_path)
-            print(f"✅ PDF 已儲存為：{output_path}")
+            print(f"PDF 已儲存為：{output_path}", flush=True)
             
             # 可選：刪除臨時的 Word 文件
             # os.remove(docx_path)
